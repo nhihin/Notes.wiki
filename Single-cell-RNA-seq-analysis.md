@@ -12,6 +12,8 @@ We are using several steps from the Cellranger 10X pipeline, which is described 
 
 I don't use the **cellranger aggregate** step as I have found through experimentation that Seurat's integration functionality seems to work better for comparing relative expression between different samples (datasets). 
 
+**Note**: If you wish to quantify a marker gene (e.g. GFP), then it is necessary to add it to the reference before running Cellranger. Instructions can be found [here](https://support.10xgenomics.com/single-cell-gene-expression/software/pipelines/latest/using/tutorial_mr#marker). 
+
 The results of **cellranger count** can be imported into R using Seurat. The rest of the scRNA-seq analysis will use R.
 
 ## Relevant R Packages
