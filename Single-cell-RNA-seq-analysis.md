@@ -22,9 +22,11 @@ The following R packages should be installed:
 
 - [Monocle 3](https://cole-trapnell-lab.github.io/monocle3/): This is great for performing trajectory analysis. In this kind of analysis, the aim is to order the cells through "pseudotime", hence this allows us to see how cells are changing or differentiating into different cell types. This analysis is needed if we are trying to identify novel cell types in the data. 
 
-- [scPred](https://github.com/powellgenomicslab/scPred/) ([paper here](https://genomebiology.biomedcentral.com/articles/10.1186/s13059-019-1862-5)): This uses a radial support vector machine (SVM) to build a model to classify cells. This works really well with Seurat objects and allows us to train a model on an existing, labelled, training dataset which is similar to the one being analysed. The model can then be applied to our own dataset to identify cell types based on the training dataset. A great feature of this is that it supports an "unassigned" group where cells which can't be categorised go into. 
+- [scPred](https://github.com/powellgenomicslab/scPred/) ([paper here](https://genomebiology.biomedcentral.com/articles/10.1186/s13059-019-1862-5)): This uses a radial support vector machine (SVM) to build a model to classify cells. This works really well with Seurat objects and allows us to train a model on an existing, labelled, training dataset which is similar to the one being analysed. The model can then be applied to our own dataset to identify cell types based on the training dataset. A great feature of this is that it supports an "unassigned" group where cells which can't be categorised go into. The weakness of this is that you need a suitable training dataset, but it saves so much time in identifying the main cell types in the data and reduces the need for checking a tonne of marker genes. 
 
-- [Dorothea]() and [VIPER](): This is a new approach to analysing scRNA-seq data that summarises gene expression into transcription factor activity. It seems to work very robustly from my experience and can make the interpretation of the data easier. 
+- [Dorothea](https://saezlab.github.io/dorothea/articles/single_cell_vignette.html): This is a new approach to analysing scRNA-seq data that summarises gene expression into transcription factor activity. It seems to work very robustly from my experience and can make the interpretation of the data easier, especially since transcription factor activity can be quite characteristic to certain cell types (that have well-defined transcription factors). It works with Seurat objects, which makes it very convenient to rerun a Seurat analysis using the estimated transcription factor activity instead of gene expression. 
+
+
 ## General Analysis Workflow
 
 1. Import samples (datasets) into R separately, and use Seurat to analyse each dataset separately. See [Seurat guided tutorial](https://satijalab.org/seurat/v3.2/pbmc3k_tutorial.html) for the analysis steps. 
@@ -35,7 +37,11 @@ The following R packages should be installed:
 
 4. Use scPred to classify cells. A tutorial for using scPred can be found [here](https://powellgenomicslab.github.io/scPred/articles/introduction.html). **Note**: This requires a training dataset which has its cell types labelled. I recommend [Tabula Muris](https://tabula-muris.ds.czbiohub.org/) for mouse datasets as they have many different tissue types and actually provide the Seurat objects for each tissue (as R objects). The R objects can be downloaded [here](https://figshare.com/projects/Tabula_Muris_Transcriptomic_characterization_of_20_organs_and_tissues_from_Mus_musculus_at_single_cell_resolution/27733). 
 
+5. If happy with scPred classifications, these can be further refined using Seurat. You need to use Seurat to subset the integrated Seurat object for the cells of interest (e.g. cells classified as leukocytes). The new subsetted seurat object needs to be scaled/standardised and subject to feature selection again, see [this page in Seurat documentation](https://satijalab.org/seurat/v3.0/interaction_vignette.html): "note that if you wish to perform additional rounds of clustering after subsetting we recommend re-running FindVariableFeatures() and ScaleData()". 
 
+6. Marker gene identification using Seurat's `FindMarkers` or `FindAllMarkers` functions. 
 
+## R Workflow
 
+- We are using [WorkflowR](https://jdblischak.github.io/workflowr/articles/wflow-01-getting-started.html) to organise analyses. My notes for setting up workflowr can be found [here](https://github.com/nhihin/Notes/wiki/WorkflowR). 
 
