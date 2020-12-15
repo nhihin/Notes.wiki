@@ -1,6 +1,8 @@
 ## Background knowledge
 
-[Current best practices in single‐cell RNA‐seq analysis: a tutorial](https://www.embopress.org/doi/full/10.15252/msb.20188746) (Luecken and Theis 2019) describes the current best practices for single cell RNA-seq (scRNA-seq) analysis. This review article is very comprehensive and helped me a lot when I was starting out, so I highly recommend reading it. 
+- [Current best practices in single‐cell RNA‐seq analysis: a tutorial](https://www.embopress.org/doi/full/10.15252/msb.20188746) (Luecken and Theis 2019) describes the current best practices for single cell RNA-seq (scRNA-seq) analysis. This review article is very comprehensive and helped me a lot when I was starting out, so I highly recommend reading it. 
+
+- [McLellan et al. (2020)](https://www.ahajournals.org/doi/10.1161/CIRCULATIONAHA.119.045115) is a good example of a scRNA-seq analysis including different kinds of analyses described here (and more) and how to interpret the results in a biologically meaningful manner. The [Supplementary Methods](https://aha-prod-cdn.literatumonline.com/circulationaha.119.045115/f4e6c131-bdf9-466f-a27a-1b5fae4e4108/circ_circulationaha-2019-045115_supp1.pdf?b92b4ad1b4f274c70877518215abb28b1c7303058d2433ca23ba8b79790926e0058813360620313339586bb7c1f738773f02a0b138e61e8a118066725065955b13b38c5ea9601a1c6291af6d20c7d4af6fdb396940b759b3e0fe7a05192b31454b18bd656f3d6fcae94e1f4bf356b7) for this paper contains a lot of useful details for the analysis and they also use the 10X Cellranger pipeline for preprocessing as well as Seurat for analysis, so overall it's highly applicable and worth reading. 
 
 ## Pre-Processing
 
@@ -26,22 +28,32 @@ The following R packages should be installed:
 
 - [scPred](https://github.com/powellgenomicslab/scPred/) ([paper here](https://genomebiology.biomedcentral.com/articles/10.1186/s13059-019-1862-5)): This uses a radial support vector machine (SVM) to build a model to classify cells. This works really well with Seurat objects and allows us to train a model on an existing, labelled, training dataset which is similar to the one being analysed. The model can then be applied to our own dataset to identify cell types based on the training dataset. A great feature of this is that it supports an "unassigned" group where cells which can't be categorised go into. The weakness of this is that you need a suitable training dataset, but it saves so much time in identifying the main cell types in the data and reduces the need for checking a tonne of marker genes. 
 
-- [Dorothea](https://saezlab.github.io/dorothea/articles/single_cell_vignette.html): This is a new approach to analysing scRNA-seq data that summarises gene expression into transcription factor activity. It seems to work very robustly from my experience and can make the interpretation of the data easier, especially since transcription factor activity can be quite characteristic to certain cell types (that have well-defined transcription factors). It works with Seurat objects, which makes it very convenient to rerun a Seurat analysis using the estimated transcription factor activity instead of gene expression. 
+- [Dorothea](https://saezlab.github.io/dorothea/articles/single_cell_vignette.html): This is a new approach to analysing scRNA-seq data that summarises gene expression into transcription factor activity. Dorothea is a collection of "regulons", describing the human/mouse genes which are regulated by transcription factors. It uses [VIPER](https://www.bioconductor.org/packages/release/bioc/html/viper.html) to estimate transcription factor activity based on the regulons. It seems to work very robustly from my experience and can make the interpretation of the data easier, especially since transcription factor activity can be quite characteristic to certain cell types (that have well-defined transcription factors). It works with Seurat objects, which makes it very convenient to rerun a Seurat analysis using the estimated transcription factor activity instead of gene expression. 
 
 
 ## General Analysis Workflow
 
-1. Import samples (datasets) into R separately, and use Seurat to analyse each dataset separately. See [Seurat guided tutorial](https://satijalab.org/seurat/v3.2/pbmc3k_tutorial.html) for the analysis steps. 
+1. Import samples (datasets) into R separately, and use Seurat to analyse each dataset separately. See [Seurat guided tutorial](https://satijalab.org/seurat/v3.2/pbmc3k_tutorial.html) for the analysis steps. Note that clustering of individual datasets is not required if they are to be integrated later.
 
-2. Integrate the separate samples using Seurat's integration anchor functionality. This is described in the "Standard Workflow" tab of [this page in the Seurat documentation](https://satijalab.org/seurat/v3.0/integration.html). 
+2. Integrate the separate samples using Seurat's integration anchor functionality. This is described in the "Standard Workflow" tab of [this page in the Seurat documentation](https://satijalab.org/seurat/v3.0/integration.html).
 
-3. Check expression of marker genes / biological genes of interest using Seurat's `FeaturePlot` function. Sometimes this may be enough to identify the cell types, or at least give a broad overview of where cell types of interest are. 
+Once the datasets have been integrated into a single Seurat object, the following analyses can be done depending on the aims of the project:
 
-4. Use scPred to classify cells. A tutorial for using scPred can be found [here](https://powellgenomicslab.github.io/scPred/articles/introduction.html). **Note**: This requires a training dataset which has its cell types labelled. I recommend [Tabula Muris](https://tabula-muris.ds.czbiohub.org/) for mouse datasets as they have many different tissue types and actually provide the Seurat objects for each tissue (as R objects). The R objects can be downloaded [here](https://figshare.com/projects/Tabula_Muris_Transcriptomic_characterization_of_20_organs_and_tissues_from_Mus_musculus_at_single_cell_resolution/27733). 
+### Check expression of marker genes / biological genes of interest
 
-5. If happy with scPred classifications, these can be further refined using Seurat. You need to use Seurat to subset the integrated Seurat object for the cells of interest (e.g. cells classified as leukocytes). The new subsetted seurat object needs to be scaled/standardised and subject to feature selection again, see [this page in Seurat documentation](https://satijalab.org/seurat/v3.0/interaction_vignette.html): "note that if you wish to perform additional rounds of clustering after subsetting we recommend re-running FindVariableFeatures() and ScaleData()". 
+- This might be for a transgene such as GFP or for other genes known to be of biological interest (e.g. marker genes of different cell types). 
 
-6. Marker gene identification using Seurat's `FindMarkers` or `FindAllMarkers` functions. 
+- The `FeaturePlot` function of Seurat can be used to visualise expression of genes across a dataset.  
+
+### Cell Classification (using scPred)
+
+-  A tutorial for using scPred can be found [here](https://powellgenomicslab.github.io/scPred/articles/introduction.html). **Note**: This requires a training dataset which has its cell types labelled. I recommend [Tabula Muris](https://tabula-muris.ds.czbiohub.org/) for mouse datasets as they have many different tissue types and actually provide the Seurat objects for each tissue (as R objects). The R objects can be downloaded [here](https://figshare.com/projects/Tabula_Muris_Transcriptomic_characterization_of_20_organs_and_tissues_from_Mus_musculus_at_single_cell_resolution/27733). 
+
+- **Subclustering**: If happy with scPred classifications, these can be further refined using Seurat. You need to use Seurat to subset the integrated Seurat object for the cells of interest (e.g. cells classified as leukocytes). The new subsetted seurat object needs to be scaled/standardised and subject to feature selection again, see [this page in Seurat documentation](https://satijalab.org/seurat/v3.0/interaction_vignette.html): "note that if you wish to perform additional rounds of clustering after subsetting we recommend re-running FindVariableFeatures() and ScaleData()". 
+
+### Marker gene identification / "Differential gene expression"
+
+- The `FindMarkers` or `FindAllMarkers` functions in Seurat can be used to either identify markers of a particular cell cluster, or identifying DE genes between different conditions/groups.  
 
 ## R Workflow
 
