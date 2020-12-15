@@ -55,6 +55,10 @@ Once the datasets have been integrated into a single Seurat object, the followin
 
 - The `FindMarkers` or `FindAllMarkers` functions in Seurat can be used to either identify markers of a particular cell cluster, or identifying DE genes between different conditions/groups.  
 
+### Unsupervised Clustering
+
+- I would definitely go for cell classification using scPred first as the results are very interpretable, but if a suitable training dataset is not available, then clustering would be the best approach to try and define the cell types present in the dataset. Clustering can be performed using the graph-based method implemented in Seurat. 
+
 ## R Workflow
 
 - We are using [WorkflowR](https://jdblischak.github.io/workflowr/articles/wflow-01-getting-started.html) to organise analyses. My notes for setting up workflowr can be found [here](https://github.com/nhihin/Notes/wiki/WorkflowR). 
