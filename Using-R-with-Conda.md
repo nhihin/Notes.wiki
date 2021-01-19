@@ -11,6 +11,7 @@ conda create --name R_env
 Install the following:
 
 ```
+conda install -c conda-forge r-base
 conda install -c r r-tidyverse
 conda install -c conda-forge r-biocmanager
 conda install -c conda-forge r-devtools
