@@ -20,7 +20,17 @@ Activate the environment using `source R_env`, and type `R` to start R.
 
 Because the BiocManager may be out of date, use the command `BiocManager::valid()` and copy and paste the command it outputs in order to get the packages to be valid. This may take a while. 
 
+R can now be used as normal. If installing packages using `install_github` gives the following error:
 
+```
+> install_github("satijalab/Seurat", ref="develop")
+Using GitHub PAT from envvar GITHUB_PAT
+Downloading GitHub repo StatsWithR/statsr@master
+from URL
+Installation failed: Bad credentials (401)
+```
+
+Luckily, this can be fixed by unsetting the envvar GITHUB_PAT by using this command: `Sys.unsetenv("GITHUB_PAT")`, see [ref](https://github.com/r-lib/devtools/issues/1566). 
 
 
 
