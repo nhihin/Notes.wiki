@@ -1,4 +1,4 @@
-## HPC Instructions
+## Setting up the environment
 
 These instructions assume that Anaconda is already installed (or can be loaded using `module load`, e.g. `module load Anaconda3/5.1.0` on Phoenix HPC). 
 
@@ -33,6 +33,10 @@ Installation failed: Bad credentials (401)
 ```
 
 This can be resolved by unsetting the envvar GITHUB_PAT by using this command: `Sys.unsetenv("GITHUB_PAT")`, see [ref](https://github.com/r-lib/devtools/issues/1566). 
+
+
+
+
 
 
 
