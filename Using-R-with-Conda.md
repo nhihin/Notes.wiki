@@ -18,7 +18,7 @@ conda install -c conda-forge r-biocmanager
 
 Going in this order ensures that the version of R is 3.6+. To check R version, type `R --version`. 
 
-Activate the environment using `source R_env`, and type `R` to start R. 
+Type `R` to start R. 
 
 Because the BiocManager may be out of date, use the command `BiocManager::valid()` and copy and paste the command it outputs in order to get the packages to be valid. This may take a while. 
 
