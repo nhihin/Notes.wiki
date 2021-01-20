@@ -1,14 +1,14 @@
 ## HPC Instructions
 
-These instructions assume that Anaconda is already installed (or can be loaded using `module load`). 
+These instructions assume that Anaconda is already installed (or can be loaded using `module load`, e.g. `module load Anaconda3/5.1.0` on Phoenix HPC). 
 
-Create a new conda environment:
+Create a new conda environment for the R install:
 
 ```
 conda create --name R_env
 ```
 
-Install the following:
+Activate the environment using `source activate R_env` and install the following in this order:
 
 ```
 conda install r-essentials r-base
@@ -22,7 +22,7 @@ Activate the environment using `source R_env`, and type `R` to start R.
 
 Because the BiocManager may be out of date, use the command `BiocManager::valid()` and copy and paste the command it outputs in order to get the packages to be valid. This may take a while. 
 
-R can now be used as normal. Note, if packages installed using `install_github` gives the following error:
+Desired packages can now be installed using `install.packages()` within R or using conda, which is the safer option. Note, if packages installed using `install_github` gives the following error:
 
 ```
 > install_github("satijalab/Seurat", ref="develop")
