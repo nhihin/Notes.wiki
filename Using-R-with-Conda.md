@@ -16,7 +16,7 @@ conda install -c conda-forge r-devtools
 conda install -c conda-forge r-biocmanager
 ```
 
-Going in this order ensures that the version of R is 3.6+. To check R version, type `R --version`. 
+Going in this order ensures that the version of R is 3.6+, which is required for some Bioconductor packages.
 
 Type `R` to start R. 
 
