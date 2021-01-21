@@ -8,9 +8,8 @@
 
 We will use WorkflowR to manage and organise the directories and files for the project. 
 
-1. Make a new project on RStudio by going `File >> New Project >> New Directory`.
-2. Install [workflowR](https://jdblischak.github.io/workflowr/articles/wflow-01-getting-started.html) and load the package using `library(workflowr)`. 
-3. Run the following in the Console to set up WorkflowR:
+1. Install [workflowR](https://jdblischak.github.io/workflowr/articles/wflow-01-getting-started.html) and load the package using `library(workflowr)`. 
+2. Run the following in the Console to set up WorkflowR:
 
 ```{r}
 wflow_start("~/pathTo/PROJECTNAME", existing = TRUE, overwrite = TRUE)
