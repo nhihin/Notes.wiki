@@ -15,13 +15,13 @@ We will use WorkflowR to manage and organise the directories and files for the p
 wflow_start("~/pathTo/PROJECTNAME", existing = TRUE, overwrite = TRUE)
 ```
 
-4. Run `wflow_build()` in the Console. 
-5. Build and commit the website using `wflow_publish()`. 
+3. Run `wflow_build()` in the Console. 
+4. Build and commit the website using `wflow_publish()`. 
 
 **Note**: The status of files can be checked using `wflow_status()`.
 
-6. To deploy the website, run the following in Console: `wflow_use_github("nhihin")` (replace with GitHub username) and select option 1 to automatically create the repository. 
-7. The Git tab on RStudio can now be used as normal to commit, push, and pull files. If it isn't showing up, usually restarting RStudio fixes this.
+5. To deploy the website, run the following in Console: `wflow_use_github("nhihin")` (replace with GitHub username) and select option 1 to automatically create the repository. 
+6. The Git tab on RStudio can now be used as normal to commit, push, and pull files. If it isn't showing up, usually restarting RStudio fixes this.
 
 ### Making a new analysis file
 
