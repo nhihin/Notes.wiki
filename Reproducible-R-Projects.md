@@ -26,8 +26,8 @@ wflow_start("~/pathTo/PROJECTNAME", existing = TRUE, overwrite = TRUE)
 ### Making a new analysis file
 
 - Use `wflow_open("analysis/your-file-name.Rmd")` to make a new analysis RMarkdown. 
-- Files must be built using `wflow_build("analysis/your-file-name.Rmd")` and committed using `wflow_publish("analysis/your-file-name.Rmd")`.
-- Globbing is useful for building and publishing, for example, `wflow_build("analysis/*.Rmd")` will build all .Rmd files in the analysis directory. 
+- Files must be committed using `wflow_build("analysis/your-file-name.Rmd")` and pushed using `wflow_publish("analysis/your-file-name.Rmd")`.
+- Globbing is useful for committing and pushing, for example, `wflow_build("analysis/*.Rmd")` will build all .Rmd files in the analysis directory. 
 
 ### Editing the navigation bar
 
