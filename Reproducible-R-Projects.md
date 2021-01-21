@@ -1,11 +1,18 @@
+## Initialisation
+
+- Create a new project as normal in RStudio (without git initialisation, as WorkflowR will create one later). 
+- Before writing any code, load the Packrat R package `library(packrat)` and initialise Packrat using `packrat::init("~/pathTo/PROJECTNAME")`. Packrat is a library manager for R and RStudio that isolates the packages used to a particular project. This ensures that the exact packages and their versions that were used in a particular project can be carried in a modular way with the project, making it easy to reproduce. 
+
 ## Setting up WorkflowR
+
+We will use WorkflowR to manage and organise the directories and files for the project. 
 
 1. Make a new project on RStudio by going `File >> New Project >> New Directory`.
 2. Install [workflowR](https://jdblischak.github.io/workflowr/articles/wflow-01-getting-started.html) and load the package using `library(workflowr)`. 
 3. Run the following in the Console to set up WorkflowR:
 
 ```{r}
-wflow_start("~/Projects/PROJECTNAME", existing = TRUE, overwrite = TRUE)
+wflow_start("~/pathTo/PROJECTNAME", existing = TRUE, overwrite = TRUE)
 ```
 
 4. Run `wflow_build()` in the Console. 
