@@ -1,1 +1,1 @@
-  
+  This is a collection of notes that I have found useful in my bioinformatics work. 
