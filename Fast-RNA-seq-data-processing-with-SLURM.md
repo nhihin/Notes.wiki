@@ -303,7 +303,7 @@ BAM2=`ls ${SLURM_ARRAY_TASK_ID}_*.bam`
 samtools index $BAM2
 ```
 
-## Step 3. Quantification of gene expression
+## Step 4. Quantification of gene expression
 
 `3_QUANT.sh`
 
@@ -351,7 +351,7 @@ mv $QUANTDATA/geneCounts.out.summary $QUANTDATA/log
 conda deactivate
 ```
 
-## Step 4. MultiQC reports
+## Step 5. MultiQC reports
 
 `4_MULTIQC.sh`
 
