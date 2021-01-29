@@ -41,7 +41,7 @@ user=$(whoami)
 # print tunneling instructions jupyter-log
 echo -e "\
 Use this command in your terminal:\
-ssh -N -L ${port}:${node}:${port} ${user}@$edp-prd-lin-hpc01\
+ssh -N -L ${port}:${node}:${port} ${user}@edp-prd-lin-hpc01\
 
 Use a Browser on your local machine to go to:\
 localhost:${port}  (prefix w/ https:// if using password)
