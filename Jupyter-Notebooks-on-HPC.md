@@ -8,7 +8,7 @@ e.g. `conda create --name SCVELO_env python=3.6 scvelo`
 
 ## Adding Jupyter as a SLURM job on HPC
 
-- **Note**: The following is adapted to SAHMRI HPC, which is why `edp-prd-lin-hpc01` is used for the ssh part below. If using on Phoenix, this needs to be changed accordingly. 
+- **Note**: The following is adapted to SAHMRI HPC, which is why `edp-prd-lin-hpc01` is used for the ssh part below. If using on Phoenix, this needs to be changed accordingly. Adapted from https://docs.ycrc.yale.edu/clusters-at-yale/guides/jupyter/
 
 - Make a file called `start_jupyter.sh` that contains the following:
 
@@ -78,7 +78,5 @@ Use a Browser on your local machine to go to:localhost:8320  (prefix w/ https://
 - Open a new Terminal tab which is NOT logged into the HPC, and and copy and paste the command from that log file, in my case, mine is `ssh -N -L 8320:edp-prd-lin-hpc01:8320 nhi.hin@edp-prd-lin-hpc01`. 
 
 - Open a web browser and start the Jupyter Notebook using the URL stated in the log file, in my case, I would use `http://127.0.0.1:8320/?token=f2c78b1c2878346ab69d344f323a1cdc3eff9868906b33d4`.
-
-- Adapted from https://docs.ycrc.yale.edu/clusters-at-yale/guides/jupyter/
 
 - To exit the notebook, cancel the SLURM job. 
