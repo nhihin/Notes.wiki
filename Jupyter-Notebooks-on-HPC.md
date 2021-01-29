@@ -81,4 +81,4 @@ Use a Browser on your local machine to go to:localhost:8320  (prefix w/ https://
 
 - Adapted from https://docs.ycrc.yale.edu/clusters-at-yale/guides/jupyter/
 
-- To exit the notebook, simply cancel the SLURM job. 
+- To exit the notebook, cancel the SLURM job. 
