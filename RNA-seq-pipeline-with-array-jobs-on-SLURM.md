@@ -15,10 +15,6 @@
 - One of the sections in the file below will move these into `$RAWDATA/fastq` and assign a number to each sample, which allows us to take advantage of SLURM's array jobs. 
 
 ```
-#########################################################################################
-# RNA-Seq Pipeline by Nhi Hin
-#########################################################################################
-
 # INSTRUCTIONS:
 # Put raw data in the $DATA directory. 
 # Ensure paired-end files are named like : *_1.fastq.gz and *_2.fastq.gz
