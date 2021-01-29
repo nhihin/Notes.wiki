@@ -80,3 +80,5 @@ Use a Browser on your local machine to go to:localhost:8320  (prefix w/ https://
 - Open a web browser and start the Jupyter Notebook using the URL stated in the log file, in my case, I would use `http://127.0.0.1:8320/?token=f2c78b1c2878346ab69d344f323a1cdc3eff9868906b33d4`.
 
 - Adapted from https://docs.ycrc.yale.edu/clusters-at-yale/guides/jupyter/
+
+- To exit the notebook, simply cancel the SLURM job. 
