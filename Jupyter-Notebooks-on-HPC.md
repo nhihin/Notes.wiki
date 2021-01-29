@@ -2,7 +2,7 @@
 
 - First create a conda environment containing all the Python libraries that are later to be used in the Jupyter notebook. 
 
-e.g. `conda create --name SCVELO_env python-3.6 scvelo`
+e.g. `conda create --name SCVELO_env python=3.6 scvelo`
 
 - Activate the environment (`conda activate SCVELO_env`) and then install Jupyter Notebook using `conda install -c conda-forge notebook`. 
 
