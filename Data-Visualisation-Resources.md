@@ -1,4 +1,4 @@
-This is a list of resources I have found helpful for data visualisation in my work. 
+
 
 ## General
 
