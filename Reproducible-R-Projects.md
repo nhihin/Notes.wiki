@@ -23,6 +23,8 @@ wflow_start("~/pathTo/PROJECTNAME", existing = TRUE, overwrite = TRUE)
 5. To deploy the website, run the following in Console: `wflow_use_github("nhihin")` (replace with GitHub username) and select option 1 to automatically create the repository. **NOTE**: When you have to enter your password for this step, instead of your GitHub password, create a Personal Access Token [here](https://github.com/settings/tokens) and enter the value of that token instead! This is because GitHub is deprecating the use of passwords directly by 3rd party programs (including RStudio), see [here](https://developer.github.com/changes/2020-02-14-deprecating-password-auth/). 
 6. The Git tab on RStudio can now be used as normal to commit, push, and pull files. If it isn't showing up, usually restarting RStudio fixes this.
 
+**Note**: If the GitHub repository needs to be private (e.g. sensitive/client data), this needs to be changed immediately after step 5 on the GitHub website, see [here](https://docs.github.com/en/github/administering-a-repository/setting-repository-visibility#:~:text=On%20GitHub%2C%20navigate%20to%20the,Select%20a%20visibility.). 
+
 ### Making a new analysis file
 
 - Use `wflow_open("analysis/your-file-name.Rmd")` to make a new analysis RMarkdown. 
