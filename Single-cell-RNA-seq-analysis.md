@@ -66,6 +66,20 @@ Once the datasets have been integrated into a single Seurat object, the followin
 
 - I would definitely go for cell classification using scPred first as the results are very interpretable, but if a suitable training dataset is not available, then clustering would be the best approach to try and define the cell types present in the dataset. Clustering can be performed using the graph-based method implemented in Seurat. 
 
+### Trajectory Analysis
+
+See the following links:
+
+- [This page](https://biocellgen-public.svi.edu.au/mig_2019_scrnaseq-workshop/public/trajectory-inference.html) goes through several methods that can be used for trajectory analysis including example R code. 
+
+- [This book chapter](http://bioconductor.org/books/release/OSCA/trajectory-analysis.html#obtaining-pseudotime-orderings) goes through a lot of the fundamentals of trajectory analysis (and scRNA-seq analysis in general), and includes instructions for running Slingshot. 
+
+- [Dynverse](https://dynverse.org/) is a collection of R packages that use Docker to run trajectory analysis methods. It is very robust and easy to use, and has a Shiny interface for choosing the appropriate trajectory method. Lecture slides can be found [here](https://btep.ccr.cancer.gov/wp-content/uploads/btep_AA_Trajectory-Analysis.pdf). 
+
+- [Monocle3](https://cole-trapnell-lab.github.io/monocle3/docs/differential/#pseudo-dep) is also commonly used for trajectory analysis. A wrapper function is available from [SeuratWrappers](https://satijalab.org/signac/articles/monocle.html) that converts a Seurat object into the CDS object accepted by Monocle3. 
+
+- scVelo is a very popular method of using velocity (ratio between spliced and unspliced transcripts), which is an alternative to the trajectory methods described above. Velocity first needs to be calculated using a program like Velocyto, which runs on the command line. scVelo is a Python program, and a [guide](https://github.com/basilkhuder/Seurat-to-RNA-Velocity) has been written that allows Seurat information to be transferred to this analysis. 
+
 ## R Workflow
 
 - We are using [WorkflowR](https://jdblischak.github.io/workflowr/articles/wflow-01-getting-started.html) to organise analyses. My notes for setting up workflowr can be found [here](https://github.com/nhihin/Notes/wiki/WorkflowR). 
