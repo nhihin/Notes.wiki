@@ -80,6 +80,8 @@ See the following links:
 
 - scVelo is a very popular method of using velocity (ratio between spliced and unspliced transcripts), which is an alternative to the trajectory methods described above. Velocity first needs to be calculated using a program like Velocyto, which runs on the command line. scVelo is a Python program, and a [guide](https://github.com/basilkhuder/Seurat-to-RNA-Velocity) has been written that allows Seurat information to be transferred to this analysis. 
 
+- I can't get this to work yet, but apparently scVelo can be run with Seurat objects directly exported as h5ad objects, see [this guide](http://htmlpreview.github.io/?https://github.com/satijalab/seurat-wrappers/blob/master/docs/scvelo.html). 
+
 ## R Workflow
 
 - We are using [WorkflowR](https://jdblischak.github.io/workflowr/articles/wflow-01-getting-started.html) to organise analyses. My notes for setting up workflowr can be found [here](https://github.com/nhihin/Notes/wiki/WorkflowR). 
