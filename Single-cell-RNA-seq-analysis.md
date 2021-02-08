@@ -4,6 +4,8 @@
 
 - [McLellan et al. (2020)](https://www.ahajournals.org/doi/10.1161/CIRCULATIONAHA.119.045115) is a good example of a scRNA-seq analysis including different kinds of analyses described here (and more) and how to interpret the results in a biologically meaningful manner. The [Supplementary Methods](https://aha-prod-cdn.literatumonline.com/circulationaha.119.045115/f4e6c131-bdf9-466f-a27a-1b5fae4e4108/circ_circulationaha-2019-045115_supp1.pdf?b92b4ad1b4f274c70877518215abb28b1c7303058d2433ca23ba8b79790926e0058813360620313339586bb7c1f738773f02a0b138e61e8a118066725065955b13b38c5ea9601a1c6291af6d20c7d4af6fdb396940b759b3e0fe7a05192b31454b18bd656f3d6fcae94e1f4bf356b7) for this paper contains a lot of useful details for the analysis and they also use the 10X Cellranger pipeline for preprocessing as well as Seurat for analysis, so overall it's highly applicable and worth reading. 
 
+- [Extremely comprehensive reference list of tools/packages/workflows for scRNA-seq analysis](https://github.com/mdozmorov/scRNA-seq_notes)
+
 ## Pre-Processing
 
 We are using several steps from the Cellranger 10X pipeline, which is described in more detail [here](https://support.10xgenomics.com/single-cell-gene-expression/software/pipelines/latest/what-is-cell-ranger). The basic steps are:
