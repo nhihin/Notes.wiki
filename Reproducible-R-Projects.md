@@ -1,10 +1,12 @@
-## Initialisation
+## Initialisation (optional - for increased reproducibility)
+
+**NOTE**: I'm skipping this step for most projects nowadays as re-installing everything takes ages. Will use for projects where there is an important need to have everything be reproducible. 
 
 - Create a new project as normal in RStudio (without git initialisation, as WorkflowR will create one later). 
 - Before writing any code, load the Packrat R package `library(packrat)` and initialise Packrat using `packrat::init("~/pathTo/PROJECTNAME")`. Packrat is a library manager for R and RStudio that isolates the packages used to a particular project. This ensures that the exact packages and their versions that were used in a particular project can be carried in a modular way with the project, making it easy to reproduce. More information about Packrat can be found in their [documentation](https://rstudio.github.io/packrat/walkthrough.html). 
 - After installing new packages with Packrat (using `install_packages()`), use `packrat::snapshot()` to save the changes. 
 
-## Setting up WorkflowR
+## Setting up WorkflowR 
 
 We will use WorkflowR to manage and organise the directories and files for the project. 
 
@@ -75,3 +77,14 @@ output:
     theme: cosmo
     highlight: textmate
 ```
+
+## Publishing the website on GitHub pages
+
+- Once all RMarkdown files have been published as .html files (and pushed to GitHub using `wflow_publish`), go to `Settings > GitHub Pages` and choose “master branch docs/ folder” as the Source. See screenshot below.
+
+![](https://i.imgur.com/T6PiQSA.png)
+
+- This will publish the files in `docs` under `nhihin.github.io/myproject` (or the URL listed on GitHub Pages section of the Settings page). See https://jdblischak.github.io/workflowr/articles/wflow-01-getting-started.html#deploy-the-website for more details.
+
+- Gitlab is an alternative way to deploying the website and having it hosted online. Instructions here: https://jdblischak.github.io/workflowr/articles/wflow-06-gitlab.html
+
