@@ -2,7 +2,9 @@
 
 - Refer to [Shiny documentation](https://shiny.rstudio.com/tutorial/) for tutorials on how to create a Shiny app. 
 
-## Deploying a Shiny App on shinyapps.io
+## Deploying a Shiny App on shinyapps.io (Easy Method)
+
+- **NOTE**: Deploying an app is much easier to shinyapps.io compared to the Docker + Google Cloud Run method that will be described later. I would recommend this route unless the memory limits on the free tier are inadequate. Unfortunately, the paid plans for shinyapps.io are quite expensive compared to other providers (e.g. AWS, Google Cloud Run) but I guess it might be worth it for the convenience in some cases. 
 
 - Create an account on shinyapps.io. 
 - Install the `rsconnect` package on R (`install.packages("rsconnect")`). 
