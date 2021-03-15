@@ -63,14 +63,8 @@ RUN apt-get update && \
 # RUN R -e "install.packages('plotly', repos='http://cran.rstudio.com/')"
 # RUN R -e "install.packages('Seurat', repos='http://cran.rstudio.com/')"
 
-# copy the app to the image
-# Change this according to the files that need to be copied
-COPY scRNAseq_UMAP.Rproj ./app
-COPY app.R ./app
-COPY diet_aorta.rds ./app
-COPY diet_heart.rds ./app
-COPY diet_skin.rds ./app
-COPY geneList.rds ./app
+# copy all app files in current directory to the docker image
+COPY . ./app
 ## renv.lock file
 COPY renv.lock ./renv.lock
 
@@ -89,13 +83,13 @@ CMD ["R", "-e", "shiny::runApp('/app', host = '0.0.0.0', port = 3838)"]
 - The next step is to build the Docker image as follows:
 
 ```
-docker build -t my-shinyapp-image . 
+docker build -t myapp . 
 ```
 
 - Lastly, the container can be started by running the following:
 
 ```
-docker run -d --rm -p 3838:3838 my-shinyapp-image
+docker run -d --rm -p 3838:3838 myapp
 ```
 
 - By going to `localhost:3838` in a web browser, you should be able to see the Shiny app. 
