@@ -28,9 +28,9 @@ rsconnect::setAccountInfo(name='nhin', token='ASDFASDFASDF', secret='ASDFASDFASD
 
 ### Running Shiny App in Docker
 
-- Refer to https://www.statworx.com/at/blog/how-to-dockerize-shinyapps/ for details of the method used. 
+- Refer to https://www.statworx.com/at/blog/how-to-dockerize-shinyapps/ for details of the method used. It is important to install `renv` and use it exactly as the tutorial states in order to save the R packages being used in the project, so that we can call upon that in the Dockerfile later.
 
-- First, open a text editor and create a file named `Dockerfile` containing the following information:
+- Next, open a text editor and create a file named `Dockerfile` containing the following information:
 
 ```
 # get shiny serves plus tidyverse packages image
@@ -51,17 +51,6 @@ RUN apt-get update && apt-get install -y \
 RUN apt-get update && \
     apt-get upgrade -y && \
     apt-get clean
-
-# install R packages required 
-# (change it dependeing on the packages you need)
-# RUN R -e "install.packages('shiny', repos='http://cran.rstudio.com/')"
-# RUN R -e "devtools::install_github('andrewsali/shinycssloaders')"
-# RUN R -e "install.packages('lubridate', repos='http://cran.rstudio.com/')"
-# RUN R -e "install.packages('magrittr', repos='http://cran.rstudio.com/')"
-# RUN R -e "install.packages('glue', repos='http://cran.rstudio.com/')"
-# RUN R -e "install.packages('DT', repos='http://cran.rstudio.com/')"
-# RUN R -e "install.packages('plotly', repos='http://cran.rstudio.com/')"
-# RUN R -e "install.packages('Seurat', repos='http://cran.rstudio.com/')"
 
 # copy all app files in current directory to the docker image
 COPY . ./app
