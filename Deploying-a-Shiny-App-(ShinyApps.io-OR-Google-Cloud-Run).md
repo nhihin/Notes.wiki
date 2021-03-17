@@ -85,4 +85,45 @@ docker run -d --rm -p 3838:3838 myapp
 
 ### Setting up Google Cloud Run
 
-TBC
+- The first step is to [make an account on Google Cloud](https://cloud.google.com/) and make your first project. 
+
+- Most of the following steps will be done on the command line using `gcloud`, which can be installed with the [steps here](https://cloud.google.com/sdk/docs/install) (ensure you are using the specific steps for your OS). Next, on a command line, log in to your Google Cloud account using:
+
+```
+gcloud auth login
+```
+
+- Next you will want to log onto your Google Cloud account on a web browser and get the name of your project. It looks like a string of words with some numbers on the end, e.g. `banana-chemist-34524`. Copy this and use it in the following command:
+
+```
+gcloud config set project banana-chemist-34524
+```
+
+- We now tag the Docker container containing the Shiny app (which should have already been built) using the following command. Note the following important points: 
+
+   - `myapp` should be replaced with whatever you want to name your service (Shiny app). This name must be in lowercase and only contain letters, numbers or hyphen (-). Some valid names are e.g. `nhi`, `scrna-seq`. 
+
+   - The string of numbers/letters in the command below corresponds to your Docker image ID, which can be found by running `docker image list` and copying the string of numbers/letters under `IMAGE ID`. 
+
+```
+docker image tag 0fcc82dfgddf1 gcr.io/banana-chemist-34524/myapp
+```
+
+- Run the following lines to set up the authentication properly. This ensures that your pre-built Docker container on your machine has the permissions to push it up onto Google Cloud's container registry. 
+
+```
+sudo usermod -a -G docker ${USER}
+gcloud auth configure-docker
+gcloud auth print-access-token | docker login -u oauth2accesstoken --password-stdin gcr.io
+```
+
+- Now we can finally push the Docker container up to Google Cloud's container registry.
+
+```
+docker push gcr.io/banana-chemist-34524/myapp
+```
+
+- The final step is the deployment step, which basically makes the app public online. This can either be done through command line (`gcloud`) or through the web console. I have only done it through the web console. Essentially, log onto the **Google Cloud** console and ensure you are in the **Google Cloud Run** area.
+
+- Click **Create Service** and follow the prompts. Set the port to `3838` and leave everything else as default. 
+
