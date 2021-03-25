@@ -1,6 +1,6 @@
 ## Summary
 
-- The following pipeline utilises SLURM array jobs to submit jobs separately for each sample for each step of the RNA-seq data processing pipeline involving:
+- The following pipeline is an example of how SLURM array jobs can be used to submit jobs separately for each sample for each step for an RNA-seq data processing pipeline involving:
 
 1. Quality checking of raw data
 2. Quality trimming + quality checking of trimmed data
