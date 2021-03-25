@@ -1,4 +1,4 @@
-## Initialisation (optional - for increased reproducibility)
+## Step 0 - Initialisation (optional - for increased reproducibility)
 
 **NOTE**: I **highly** recommend skipping this step for most projects nowadays as re-installing everything takes ages. Will use for projects where there is an important need to have everything be 100% reproducible. 
 
@@ -6,7 +6,7 @@
 - Before writing any code, load the Packrat R package `library(packrat)` and initialise Packrat using `packrat::init("~/pathTo/PROJECTNAME")`. Packrat is a library manager for R and RStudio that isolates the packages used to a particular project. This ensures that the exact packages and their versions that were used in a particular project can be carried in a modular way with the project, making it easy to reproduce. More information about Packrat can be found in their [documentation](https://rstudio.github.io/packrat/walkthrough.html). 
 - After installing new packages with Packrat (using `install_packages()`), use `packrat::snapshot()` to save the changes. 
 
-## Setting up WorkflowR 
+## Step 1 - Setting up WorkflowR 
 
 We will use WorkflowR to manage and organise the directories and files for the project. 
 
