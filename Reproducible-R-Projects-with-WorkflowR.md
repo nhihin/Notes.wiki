@@ -10,20 +10,21 @@
 
 We will use WorkflowR to manage and organise the directories and files for the project. 
 
-1. Install [workflowR](https://jdblischak.github.io/workflowr/articles/wflow-01-getting-started.html) and load the package using `library(workflowr)`. 
-2. Run the following in the Console to set up WorkflowR:
+1. Create a new project in RStudio (File > New Project). Do not initialise git since WorkflowR will do that later. 
+2. Install [workflowR](https://jdblischak.github.io/workflowr/articles/wflow-01-getting-started.html) and load the package using `library(workflowr)`. 
+3. Run the following in the Console to set up WorkflowR:
 
 ```{r}
 wflow_start("~/pathTo/PROJECTNAME", existing = TRUE, overwrite = TRUE)
 ```
 
-3. Run `wflow_build()` in the Console. 
-4. Build and commit the website using `wflow_publish()`. 
+4. Run `wflow_build()` in the Console. 
+5. Build and commit the website using `wflow_publish()`. 
 
 **Note**: The status of files can be checked using `wflow_status()`.
 
-5. To deploy the website, run the following in Console: `wflow_use_github("nhihin")` (replace with GitHub username) and select option 1 to automatically create the repository. **NOTE**: When you have to enter your password for this step, instead of your GitHub password, create a Personal Access Token [here](https://github.com/settings/tokens) and enter the value of that token instead! This is because GitHub is deprecating the use of passwords directly by 3rd party programs (including RStudio), see [here](https://developer.github.com/changes/2020-02-14-deprecating-password-auth/). 
-6. The Git tab on RStudio can now be used as normal to commit, push, and pull files. If it isn't showing up, usually restarting RStudio fixes this.
+6. To deploy the website, run the following in Console: `wflow_use_github("nhihin")` (replace with GitHub username) and select option 1 to automatically create the repository. **NOTE**: When you have to enter your password for this step, instead of your GitHub password, create a Personal Access Token [here](https://github.com/settings/tokens) and enter the value of that token instead! This is because GitHub is deprecating the use of passwords directly by 3rd party programs (including RStudio), see [here](https://developer.github.com/changes/2020-02-14-deprecating-password-auth/). 
+7. The Git tab on RStudio can now be used as normal to commit, push, and pull files. If it isn't showing up, usually restarting RStudio fixes this.
 
 **Note**: If the GitHub repository needs to be private (e.g. sensitive/client data), this needs to be changed immediately after step 5 on the GitHub website, see [here](https://docs.github.com/en/github/administering-a-repository/setting-repository-visibility#:~:text=On%20GitHub%2C%20navigate%20to%20the,Select%20a%20visibility.). 
 
