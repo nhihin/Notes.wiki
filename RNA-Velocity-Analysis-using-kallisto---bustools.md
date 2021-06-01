@@ -1,6 +1,6 @@
 ## Prerequisites
 
-- Create a new conda environment with Python 3 and use `pip` to install the `kb` wrapper into it, see [kb documentation](https://www.kallistobus.tools/tutorials/kb_velocity_index/python/kb_velocity_index/#install-kb). `kb` is a wrapper around `kallisto` and `bustool` commands and it simplifies the RNA velocity workflow. 
+- Create a new conda environment with Python 3 and use `pip` to install the `kb` wrapper into it, see [kb documentation](https://www.kallistobus.tools/tutorials/kb_velocity_index/python/kb_velocity_index/#install-kb). `kb` is a wrapper around `kallisto` and `bustool` commands and it simplifies the RNA velocity workflow. Unfortunately I have had some errors using it, so in this page we will just be using it to generate the index. 
 
 ```
 conda create --name KB_env python=3
@@ -8,6 +8,8 @@ conda activate KB_env
 pip install git+https://github.com/pachterlab/kb_python@count-kite
 conda deactivate
 ```
+
+- Create another conda environment KALLISTOBUSTOOLS_env with `kallisto` and `bustools` installs. This is because the 
 
 ## Step 1 - Generate index
 
@@ -21,34 +23,34 @@ source activate KB_env
 kb ref -i index.idx -g t2g.txt -f1 cdna.fa -f2 intron.fa -c1 cdna_t2c.txt -c2 intron_t2c.txt --workflow lamanno -n 8 --overwrite \
 $REFDIR/fasta/genome.fa \
 $REFDIR/genes/genes.gtf
+conda deactivate
+```
 
+The second step is to make a combined index that contains both spliced and unspliced transcripts as follows. See `dsull`'s comment from this [biostars thread](https://www.biostars.org/p/468180/). 
+
+```
+source activate KALLISTOBUSTOOLS_env
 cat cdna.fa intron.fa > cdna_intron.fa
 kallisto index -i index_cDNA_introns.idx -k 31 cdna_intron.fa
 ```
+
 - This command will create an index suitable for use with `kallisto` called `index_cDNA_introns.idx`. It also splits the genome .fa file into the cDNA and intron .fa files. It will also create two transcript-to-capture lists `cdna_t2c.txt` and `intron_t2c.txt`. 
 
 ## Step 2 - Generate count matrices 
 
-- The count matrices containing counts for each cell's cDNA (unspliced transcripts) and intron (spliced transcripts) are generated using `kb count` using a script like this. See [kb documentation](https://www.kallistobus.tools/tutorials/kb_velocity/python/kb_velocity/#generate-rna-velocity-count-matrices) for more details. 
+- The steps to generate count matrices are:
 
-```
-#!/bin/bash
+1. Run `kallisto bus`
+2. Run `bustools correct`
+3. Run `bustools sort`
+4. Run `bustools capture`
+5. Run `bustools count`
 
-FASTADIR=/homes/nhi.hin/WORKING/Peter_Heart/HeartData/outs/fastq_path/H3TJYDRXY
-REFDIR=/homes/nhi.hin/REFS/refdata-gex-mm10-2020-A
-RESULTSDIR=/homes/nhi.hin/WORKING/Peter_Velocity_HeartAorta/kbResults
+- These steps have been adapted from the tutorial [here](https://bustools.github.io/BUS_notebooks_R/velocity.html#directly_using_kallisto_and_bustools). 
 
-source activate KB_env
+- My scripts to run these steps are shown below. 
 
-# Get list of files
-# $(find "$(cd ..; pwd)" -regextype posix-extended -regex .*(R1|R2)_001.fastq.gz)
-
-kb count -i $REFDIR/index.idx -g $REFDIR/t2g.txt -x 10XV3 -o $RESULTSDIR \
--c1 $REFDIR/spliced_t2c.txt -c2 $REFDIR/unspliced_t2c.txt --lamanno --filter bustools -t 2 \
-/homes/nhi.hin/WORKING/Peter_Heart/HeartData/outs/fastq_path/H3TJYDRXY/AOPEmAT2/AOPEmAT2_S1_L001_R1_001.fastq.gz /homes/nhi.hin/WORKING/Peter_Heart/HeartData/outs/fastq_path/H3TJYDRXY/AOPEmAT2/AOPEmAT2_S1_L001_R2_001.fastq.gz /homes/nhi.hin/WORKING/Peter_Heart/HeartData/outs/fastq_path/H3TJYDRXY/AOPEmPBS/AOPEmPBS_S5_L001_R1_001.fastq.gz /homes/nhi.hin/WORKING/Peter_Heart/HeartData/outs/fastq_path/H3TJYDRXY/AOPEmPBS/AOPEmPBS_S5_L001_R2_001.fastq.gz /homes/nhi.hin/WORKING/Peter_Heart/HeartData/outs/fastq_path/H3TJYDRXY/AOPEpAT2/AOPEpAT2_S2_L001_R1_001.fastq.gz /homes/nhi.hin/WORKING/Peter_Heart/HeartData/outs/fastq_path/H3TJYDRXY/AOPEpAT2/AOPEpAT2_S2_L001_R2_001.fastq.gz /homes/nhi.hin/WORKING/Peter_Heart/HeartData/outs/fastq_path/H3TJYDRXY/AOPEpPBS/AOPEpPBS_S6_L001_R1_001.fastq.gz /homes/nhi.hin/WORKING/Peter_Heart/HeartData/outs/fastq_path/H3TJYDRXY/AOPEpPBS/AOPEpPBS_S6_L001_R2_001.fastq.gz /homes/nhi.hin/WORKING/Peter_Heart/HeartData/outs/fastq_path/H3TJYDRXY/HEPEmAT2/HEPEmAT2_S3_L001_R1_001.fastq.gz /homes/nhi.hin/WORKING/Peter_Heart/HeartData/outs/fastq_path/H3TJYDRXY/HEPEmAT2/HEPEmAT2_S3_L001_R2_001.fastq.gz /homes/nhi.hin/WORKING/Peter_Heart/HeartData/outs/fastq_path/H3TJYDRXY/HEPEmPBS/HEPEmPBS_S7_L001_R1_001.fastq.gz /homes/nhi.hin/WORKING/Peter_Heart/HeartData/outs/fastq_path/H3TJYDRXY/HEPEmPBS/HEPEmPBS_S7_L001_R2_001.fastq.gz /homes/nhi.hin/WORKING/Peter_Heart/HeartData/outs/fastq_path/H3TJYDRXY/HEPEpAT2/HEPEpAT2_S4_L001_R1_001.fastq.gz /homes/nhi.hin/WORKING/Peter_Heart/HeartData/outs/fastq_path/H3TJYDRXY/HEPEpAT2/HEPEpAT2_S4_L001_R2_001.fastq.gz /homes/nhi.hin/WORKING/Peter_Heart/HeartData/outs/fastq_path/H3TJYDRXY/HEPEpPBS/HEPEpPBS_S8_L001_R1_001.fastq.gz /homes/nhi.hin/WORKING/Peter_Heart/HeartData/outs/fastq_path/H3TJYDRXY/HEPEpPBS/HEPEpPBS_S8_L001_R2_001.fastq.gz
-```
-
-- **Note**: I'm getting [errors](https://github.com/pachterlab/kb_python/issues/31) running the above even though it should technically work since I just copied and pasted straight from the documentation. However, doing this part manually using `kallisto bus` seems to work OK:
+TBC
 
 ```
 kallisto bus -i $REFDIR/cDNA_introns.idx \
