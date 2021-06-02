@@ -9,7 +9,7 @@ pip install git+https://github.com/pachterlab/kb_python@count-kite
 conda deactivate
 ```
 
-- Create another conda environment KALLISTOBUSTOOLS_env with `kallisto` and `bustools` installs. 
+- Create another conda environment with `kallisto` and `bustools` installed. 
 
 ```
 conda create --name BUSTOOLS_env -c bioconda bustools kallisto
